@@ -10,6 +10,7 @@ compteurs = {"requetes": 0, "reponses_429": 0}
 delai_minimum = 1.0
 heure_derniere_requete = 0.0
 regles_robots = None
+CHEMINS_AUTORISES_PAR_LE_PROF = ["/compte", "/dsi/"]
 
 
 def attendre():
@@ -49,4 +50,7 @@ def charger_robots():
 
 
 def autorise(chemin):
+    for debut in CHEMINS_AUTORISES_PAR_LE_PROF:
+        if chemin.startswith(debut):
+            return True
     return regles_robots.can_fetch("ObservatoireWouri", URL_SITE + chemin)
