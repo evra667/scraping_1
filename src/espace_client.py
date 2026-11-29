@@ -41,12 +41,13 @@ def se_connecter_et_lire():
                 "lien_pdf": lien,
             })
 
+        cookies = {c["name"]: c["value"] for c in contexte.cookies()}
         navigateur.close()
-    return categorie, factures, compteurs
+    return categorie, factures, compteurs, cookies
 
 
 if __name__ == "__main__":
-    categorie, factures, compteurs = se_connecter_et_lire()
+    categorie, factures, compteurs, _ = se_connecter_et_lire()
     print("Catégorie suivie :", categorie)
     print("Nombre de factures :", len(factures))
     for facture in factures[:3]:
